@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>拾光 · Afterglow</title>
+<meta name="description" content="写给自己的生活备忘录。本地优先，AI 是可选的。" />
+<meta property="og:title" content="拾光 · Afterglow" />
+<meta property="og:description" content="写给自己的生活备忘录。" />
+<style>
+  /* ── Tokens (matches the app's Aurora Modern palette) ────────────── */
+  :root {
+    --bg: #F7F4EF;
+    --bg-card: rgba(255, 255, 255, 0.65);
+    --ink: #1A1814;
+    --ink-soft: rgba(26, 24, 20, 0.62);
+    --ink-faint: rgba(26, 24, 20, 0.32);
+    --plum: #7B6FB0;
+    --separator: rgba(26, 24, 20, 0.10);
+    --shadow: 0 10px 40px -10px rgba(42, 38, 32, 0.18);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16130E;
+      --bg-card: rgba(34, 32, 27, 0.65);
+      --ink: #F0E9DC;
+      --ink-soft: rgba(240, 233, 220, 0.62);
+      --ink-faint: rgba(240, 233, 220, 0.32);
+      --plum: #A99CD6;
+      --separator: rgba(240, 233, 220, 0.14);
+    }
+  }
+
+  /* ── Reset + base ──────────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "SF Pro Display", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    letter-spacing: -0.2px;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+  }
+
+  /* ── Aurora background blobs (matches app's AuroraBackground) ───── */
+  body::before, body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+  }
+  body::before {
+    background:
+      radial-gradient(circle at 15% 25%, rgba(215, 202, 240, 0.45), transparent 45%),
+      radial-gradient(circle at 85% 75%, rgba(255, 216, 192, 0.40), transparent 50%);
+  }
+  body::after {
+    background:
+      radial-gradient(circle at 60% 10%, rgba(230, 207, 228, 0.30), transparent 40%);
+  }
+  @media (prefers-color-scheme: dark) {
+    body::before {
+      background:
+        radial-gradient(circle at 15% 25%, rgba(53, 43, 72, 0.55), transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(61, 40, 64, 0.50), transparent 50%);
+    }
+    body::after {
+      background:
+        radial-gradient(circle at 60% 10%, rgba(36, 31, 56, 0.40), transparent 40%);
+    }
+  }
+
+  /* ── Layout ────────────────────────────────────────────────────── */
+  .wrap { max-width: 640px; margin: 0 auto; padding: 80px 24px 120px; }
+  @media (max-width: 480px) { .wrap { padding: 56px 20px 80px; } }
+
+  /* ── Hero ──────────────────────────────────────────────────────── */
+  .hero { margin-bottom: 64px; }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--plum);
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-size: 44px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 18px;
+    line-height: 1.15;
+  }
+  .tagline {
+    font-size: 18px;
+    color: var(--ink-soft);
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  /* ── Section ───────────────────────────────────────────────────── */
+  section { margin-bottom: 48px; }
+  h2 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    margin-bottom: 18px;
+    color: var(--ink);
+  }
+  p {
+    font-size: 16px;
+    color: var(--ink);
+    margin-bottom: 14px;
+  }
+  p.muted { color: var(--ink-soft); }
+
+  /* ── Card (glass surface analog) ───────────────────────────────── */
+  .card {
+    background: var(--bg-card);
+    backdrop-filter: saturate(140%) blur(20px);
+    -webkit-backdrop-filter: saturate(140%) blur(20px);
+    border-radius: 20px;
+    padding: 24px 26px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--separator);
+  }
+
+  /* ── FAQ (details/summary collapsible) ─────────────────────────── */
+  details {
+    background: var(--bg-card);
+    backdrop-filter: saturate(140%) blur(20px);
+    -webkit-backdrop-filter: saturate(140%) blur(20px);
+    border-radius: 16px;
+    padding: 4px 22px;
+    margin-bottom: 12px;
+    border: 1px solid var(--separator);
+    transition: padding 0.2s ease;
+  }
+  details[open] { padding-bottom: 18px; }
+  summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 18px 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "+";
+    font-size: 20px;
+    color: var(--plum);
+    transition: transform 0.2s ease;
+    font-weight: 400;
+  }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p {
+    color: var(--ink-soft);
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 8px;
+  }
+  details p:last-child { margin-bottom: 0; }
+  details code {
+    background: rgba(123, 111, 176, 0.12);
+    color: var(--plum);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+  }
+
+  /* ── Contact + links ───────────────────────────────────────────── */
+  a {
+    color: var(--plum);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s ease;
+  }
+  a:hover { border-bottom-color: var(--plum); }
+
+  .contact-block { font-size: 17px; }
+  .contact-block strong {
+    font-weight: 600;
+    color: var(--ink);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* ── Quote (literary touch matching app) ───────────────────────── */
+  .quote {
+    font-style: italic;
+    font-size: 17px;
+    color: var(--ink-soft);
+    border-left: 2px solid var(--plum);
+    padding-left: 16px;
+    margin: 28px 0;
+    opacity: 0.85;
+  }
+
+  /* ── Footer ────────────────────────────────────────────────────── */
+  footer {
+    margin-top: 64px;
+    padding-top: 28px;
+    border-top: 1px solid var(--separator);
+    font-size: 13px;
+    color: var(--ink-faint);
+    letter-spacing: 0.2px;
+  }
+  footer p { font-size: 13px; color: var(--ink-faint); margin-bottom: 6px; }
+  footer a { color: var(--ink-soft); }
+</style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- ── Hero ────────────────────────────────────────────────── -->
+    <header class="hero">
+      <div class="eyebrow">AFTERGLOW</div>
+      <h1>拾光</h1>
+      <p class="tagline">写给自己的生活备忘录。</p>
+      <p class="quote">
+        写下今天的事，也写下闪过的念头。<br/>
+        久了再翻，那一刻的光还在。
+      </p>
+    </header>
+
+    <!-- ── 这是什么 ────────────────────────────────────────────── -->
+    <section>
+      <h2>这是什么</h2>
+      <p>拾光是一个本地优先的生活备忘录。你写下今天要做的事、突然冒出的念头、家人的生日、最近想买的东西。所有内容只存在你的设备上，没有账号、没有云端、没有埋点、没有广告。</p>
+      <p class="muted">AI 是可选的。你愿意的话，可以在 守光 → AI 配置 里填上自己的 OpenAI 兼容接口和 key，AI 会帮你整理刚写下的东西。不填也照常用。</p>
+    </section>
+
+    <!-- ── 常见问题 ────────────────────────────────────────────── -->
+    <section>
+      <h2>常见问题</h2>
+
+      <details>
+        <summary>怎么连 AI？</summary>
+        <p>去 <strong>守光 → AI 配置</strong>，填三个字段：</p>
+        <p>· API Base —— 任何 OpenAI 兼容的接口，例如 <code>https://api.openai.com/v1</code></p>
+        <p>· API Key —— 你自己的 key（存在 iOS 钥匙串里，加密）</p>
+        <p>· Model —— 例如 <code>gpt-4o-mini</code> / <code>deepseek-chat</code></p>
+        <p>所有跟 AI 的对话直接走你配的那个 URL。我们没有任何服务器在中间。</p>
+      </details>
+
+      <details>
+        <summary>数据存在哪？</summary>
+        <p>本地。具体说：</p>
+        <p>· 你写下的所有 todo / 灵感 / 纪念，存在 iOS 的 AsyncStorage（沙盒里的一个 JSON 文件）</p>
+        <p>· API key 存在 iOS 钥匙串（Keychain），加密，默认不进 iCloud Keychain 同步</p>
+        <p>· 没有任何分析 / 埋点 / 广告 / 第三方 SDK</p>
+        <p>· 提醒走系统本地通知，不发任何远程 push</p>
+      </details>
+
+      <details>
+        <summary>怎么把数据导出来？</summary>
+        <p>守光 → 数据 → <strong>保存一份给自己</strong>。会生成一份 JSON 文件，你可以存到 iCloud Drive、AirDrop 给电脑、或者邮件给自己。</p>
+        <p>文件格式是开放的（标准 JSON），将来想自己写脚本处理也行。</p>
+      </details>
+
+      <details>
+        <summary>通知没响？</summary>
+        <p>三个排查点：</p>
+        <p>· 系统 → 通知 → 拾光 → 允许通知 是不是开着</p>
+        <p>· 是不是设了 <strong>具体时间</strong>（"晚上 8 点"）—— 没设时间的事会按守光里的"默认提醒时间"提醒</p>
+        <p>· 已完成的事不会再提醒</p>
+      </details>
+
+      <details>
+        <summary>从其他 app 怎么分享进来？</summary>
+        <p>Safari / 微信 / 小红书 / 任何 app，看到一段话或一个链接，<strong>分享 → 拾光</strong>。它会自动进到"灵感"分类。</p>
+        <p>如果 AI 配置好了，分享进来的内容也会被自动整理一遍。</p>
+      </details>
+
+      <details>
+        <summary>怎么锁住，不让别人看？</summary>
+        <p>守光 → 隐私 → <strong>应用锁 (Face ID)</strong> 打开。每次打开 app 都要 Face ID / 指纹 / 密码验证。</p>
+      </details>
+
+      <details>
+        <summary>能改主题吗？</summary>
+        <p>守光 → 口味 → 主题。浅色 / 深色 / 跟随系统。</p>
+      </details>
+    </section>
+
+    <!-- ── 联系作者 ────────────────────────────────────────────── -->
+    <section>
+      <h2>联系作者</h2>
+      <div class="card contact-block">
+        <strong>Ray</strong>
+        <a href="mailto:ray@maskex.vip">ray@maskex.vip</a>
+        <p class="muted" style="margin-top: 10px; font-size: 14px;">写信告诉我哪里别扭、想要什么新功能、或者只是聊聊。我会一封一封看。</p>
+      </div>
+    </section>
+
+    <!-- ── Footer ──────────────────────────────────────────────── -->
+    <footer>
+      <p><a href="https://gist.github.com/QA-Ray/d58a5de4113d51ba335bbcfcc6dfd9f1">隐私政策</a></p>
+      <p>© 2026 Houlei Peng · 拾光 · Afterglow</p>
+    </footer>
+
+  </div>
+</body>
+</html>
